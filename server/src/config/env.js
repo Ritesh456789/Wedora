@@ -3,10 +3,21 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+const rawClientUrls = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((u) => u.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+const extraCorsOrigins = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((u) => u.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT) || 5000,
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl: rawClientUrls[0] || 'http://localhost:5173',
+  clientUrls: [...new Set([...rawClientUrls, ...extraCorsOrigins])],
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/wedora',
   jwtAccessSecret:
     process.env.JWT_ACCESS_SECRET || 'wedora_dev_access_secret_change_in_prod_32chars',

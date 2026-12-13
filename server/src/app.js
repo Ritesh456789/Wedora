@@ -1,5 +1,6 @@
 const path = require('path');
 const express = require('express');
+const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
@@ -9,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const mongoSanitize = require('express-mongo-sanitize');
 
 const env = require('./config/env');
+const { corsOptions } = require('./config/cors');
 const { notFoundHandler, errorHandler } = require('./middleware/errorMiddleware');
 
 const authRoutes = require('./routes/authRoutes');
@@ -37,12 +39,7 @@ app.use(
   })
 );
 
-app.use(
-  cors({
-    origin: [env.clientUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
-    credentials: true,
-  })
-);
+app.use(cors(corsOptions));
 
 app.use(
   rateLimit({
@@ -67,11 +64,20 @@ if (env.nodeEnv !== 'test') {
 // Serve locally uploaded assets when Cloudinary is not configured
 app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    service: 'wedora-api',
+    health: '/api/v1/health',
+  });
+});
+
 app.get('/api/v1/health', (_req, res) => {
   res.status(200).json({
     success: true,
     service: 'wedora-api',
     environment: env.nodeEnv,
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString(),
   });
 });

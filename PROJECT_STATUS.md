@@ -46,6 +46,11 @@ Phase 8 Complete — Full-Stack MERN Application Built, Tested & Documented.
   - Simplified Couple sidebar & mobile bottom navigation to `Overview`, `My Wedding`, `Find Vendors`, `My Bookings`, plus `Settings` and `Logout` at the bottom, with Notifications via the header bell icon and secondary planning tools linked inside `My Wedding`.
   - Verified full 10-step E2E Couple journey in live browser (`http://localhost:5174`), plus frontend (`6/6` tests, Vite build) and backend (`13/13` tests) suites.
 
+- **Production Deployment Readiness (`server/`, `client/`)**:
+  - Added shared production-safe CORS helper (`server/src/config/cors.js`) supporting multi-origin `CLIENT_URL` / `CORS_ORIGINS` without hardcoding `localhost` in production, plus `GET /` and database-aware `GET /api/v1/health`.
+  - Updated `SafeImage` (`client/src/components/common/SafeImage.jsx`) to resolve `/uploads/...` URLs against the configured backend origin when Cloudinary is not configured.
+  - Verified `client/vercel.json` SPA rewrites, `vite build`, and all backend/frontend automated tests.
+
 ## Verification Commands
 - `cd server && npm run db:verify`
 - `cd server && npm run seed`
