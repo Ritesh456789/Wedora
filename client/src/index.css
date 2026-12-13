@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: #FAF7F2;
+    color: #292522;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-gold-dark focus:outline-none focus:ring-2 focus:ring-gold/40 disabled:cursor-not-allowed disabled:opacity-60 min-h-[44px];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-5 py-2.5 text-sm font-medium text-charcoal transition-all hover:bg-champagne/60 focus:outline-none focus:ring-2 focus:ring-gold/30 disabled:cursor-not-allowed disabled:opacity-60 min-h-[44px];
+  }
+
+  .btn-burgundy {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-burgundy px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-burgundy-dark focus:outline-none focus:ring-2 focus:ring-burgundy/40 disabled:cursor-not-allowed disabled:opacity-60 min-h-[44px];
+  }
+
+  .card-luxury {
+    @apply rounded-2xl border border-border bg-white shadow-soft transition-shadow duration-200;
+  }
+
+  .input-luxury {
+    @apply w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20 min-h-[44px];
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "Wedora MERN API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman-compatible collection for Wedora Wedding & Event Management Platform"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"couple@wedora.in\",\n  \"password\": \"Wedora@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Vendors - Search Marketplace",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vendors?city=Udaipur&category=Wedding%20Venues&sort=popular"
+      }
+    },
+    {
+      "name": "Couple - Dashboard Overview",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/weddings/dashboard",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }]
+      }
+    },
+    {
+      "name": "Bookings - Create Request",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/bookings",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vendorId\": \"<VENDOR_ID>\",\n  \"packageId\": \"<PACKAGE_ID>\",\n  \"eventDate\": \"2027-02-14\",\n  \"eventFunction\": \"Wedding\"\n}"
+        }
+      }
+    }
+  ]
+}
